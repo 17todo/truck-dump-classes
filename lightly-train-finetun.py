@@ -21,8 +21,9 @@ model.load_state_dict(torch.load(
 # Update the classification head with the correct number of classes
 model.fc = nn.Linear(model.fc.in_features, len(dataset.classes))
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
-device = "mps" if torch.mps.is_available() else "cpu"
+device = "cpu"
+if torch.cuda.is_available() or torch.backends.mps.is_available():
+    device = "cuda" if torch.cuda.is_available() else "mps"
 model.to(device)
 
 criterion = nn.CrossEntropyLoss()

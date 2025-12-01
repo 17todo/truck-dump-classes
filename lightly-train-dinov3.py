@@ -3,8 +3,9 @@ import lightly_train
 
 torch.set_default_dtype(torch.float32)
 torch.set_default_tensor_type(torch.FloatTensor)
-device = "cuda" if torch.cuda.is_available() else "cpu"
-device = "mps" if torch.mps.is_available() else "cpu"
+device = "cpu"
+if torch.cuda.is_available() or torch.backends.mps.is_available():
+    device = "cuda" if torch.cuda.is_available() else "mps"
 
 if __name__ == "__main__":
     lightly_train.train(
